@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>В Сосновом Бору любят/ищут</title>
+  <link rel="stylesheet" href="styles.css?v=1.9">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <!-- Эффекты блесток -->
+      <div class="sparkles">
+        <span class="sparkle"></span>
+        <span class="sparkle"></span>
+        <span class="sparkle"></span>
+        <span class="sparkle"></span>
+        <span class="sparkle"></span>
+        <span class="sparkle"></span>
+        <span class="sparkle"></span>
+        <span class="sparkle"></span>
+      </div>
+
+      <!-- Аватарка -->
+      <div class="avatar-wrapper">
+        <img src="avatar.png" alt="Аватар" class="avatar" onerror="this.style.display='none'">
+        <div class="avatar-fallback">😊</div>
+      </div>
+
+      <!-- Заголовок -->
+      <h1 class="gradient-text glow">В Сосновом Бору любят/ищут</h1>
+
+      <!-- Кнопки -->
+      <div class="buttons-wrapper">
+        <a href="https://t.me/Sos_pledloshka_bot" target="_blank" class="btn">Наш бот</a>
+        <a href="https://t.me/insborlove" target="_blank" class="btn">Наша группа</a>
+        <a href="https://t.me/chatsosnov" target="_blank" class="btn">Чатик Соснового Бора</a>
+      </div>
+
+      <!-- Музыка с LED -->
+      <div class="audio-wrapper">
+        <button id="playButton" class="play-button">
+          ▶ Воспроизвести музыку <span id="led" class="led"></span>
+        </button>
+        <audio id="audioPlayer">
+          <source src="music.mp3" type="audio/mpeg">
+          Ваш браузер не поддерживает аудио.
+        </audio>
+      </div>
+
+      <!-- Кодер сайта -->
+      <p class="coder">Разработчик сайта: <a href="https://t.me/Kira_m00n" target="_blank">t.me/Kira_m00n</a></p>
+    </div>
+  </div>
+
+  <!-- Падающие сердечки -->
+  <div class="hearts">
+    <span class="heart">❤️</span><span class="heart">💛</span><span class="heart">💚</span>
+    <span class="heart">💖</span><span class="heart">💜</span><span class="heart">💙</span>
+    <span class="heart">💗</span><span class="heart">💝</span><span class="heart">💞</span>
+    <span class="heart">🧡</span><span class="heart">💓</span><span class="heart">💘</span>
+    <span class="heart">💌</span><span class="heart">💟</span><span class="heart">❤️</span>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audioPlayer');
+    const button = document.getElementById('playButton');
+    const led = document.getElementById('led');
+
+    button.addEventListener('click', () => {
+      audio.currentTime = 67; // старт с 1:07
+      audio.play();
+      button.style.display = 'none';
+      led.style.display = 'inline-block';
+    });
+
+    audio.addEventListener('play', () => { led.classList.add('led-blink'); });
+    audio.addEventListener('pause', () => { led.classList.remove('led-blink'); });
+    audio.addEventListener('ended', () => { led.classList.remove('led-blink'); });
+  </script>
+</body>
+</html>
